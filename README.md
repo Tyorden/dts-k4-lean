@@ -2,6 +2,8 @@
 
 **Author:** Tyler Satchel Orden, independent researcher, ORCID 0009-0004-9205-7422.
 
+**Registry:** Palomar entry PALOMAR-2026-12-07-000027, registered 7 December 2026 for commit f32e637 of this repository: https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000027&version=1 . Palomar checks by machine and by an automated review; no person read the proofs for Palomar.
+
 Lean 4 proofs about the twelve (n,4) difference triangle sets of Zenodo record 10.5281/zenodo.24764695: eight sets of optimal scope for n = 16, 17, 18, 19, 20, 21, 22 and 24, and four further perfect sets with small sum of lengths (n = 16 with 2333, n = 18 with 2948, n = 18 with 2950, n = 20 with 3637). Every computed property of each set (rulers, differences, scope, sum of lengths) is checked inside Lean's kernel (`decide +kernel`); optimality follows from the two general bounds. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has `sorry` placeholders, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Definitions (DTS/Defs.lean)
@@ -138,4 +140,4 @@ Claude (Anthropic), a large language model, assisted this work under my directio
 
 ## License
 
-MIT for the Lean code; the sets are CC BY 4.0 (Zenodo 10.5281/zenodo.24764695).
+MIT for everything in this repository, including the copies of the sets written into the Lean files. The same sets are also published in the Zenodo record (10.5281/zenodo.24764695) under CC BY 4.0.
