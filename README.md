@@ -134,6 +134,17 @@ The sets are those of Zenodo record 10.5281/zenodo.24764695 (version 7, 2 Decemb
 | dts_18_4_scope180_perfect_sumlen2950.txt | b7d58946b31e42297942f26d9b0f7fb1f8bb985fac6b3bb2e42d61197716c2a3 |
 | dts_20_4_scope200_perfect_sumlen3637.txt | 1e360ab58089c8deff9f0fd921404bc7d5e102e972c19dfebaf6ced1ea4cb11d |
 
+## How to cite
+
+If you use these results or files, please cite both:
+
+- T. S. Orden, "A structured search for (n,4) difference triangle sets, and optimal sets for 16 <= n <= 22 and n = 24", Zenodo, 2026. https://doi.org/10.5281/zenodo.24064864 (this link always opens the newest version: the paper, the sets, the search code and the run logs; the paper is a preprint, not yet refereed).
+- T. S. Orden, dts-k4-lean (Lean 4 proofs), https://github.com/Tyorden/dts-k4-lean .
+
+Work that builds on these definitions and lower-bound proofs is welcome as a pull request.
+
+A machine-readable form is in `CITATION.cff`.
+
 ## Use of AI
 
 Claude (Anthropic), a large language model, assisted this work under my direction: it wrote and ran the search code that found the sets and the checking code, checked the results and the literature, and assisted with the writing throughout; the text is my own and I take full responsibility for it.
