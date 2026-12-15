@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Independent Python check of the twelve (n,4) difference triangle sets before the Lean build.
-Usage: python3 verify_dts.py <deposit folder>"""
+"""Independent Python check of the fifteen (n,4) difference triangle sets before the Lean build.
+Usage: python3 verify_dts.py <folder with the fifteen .txt files>"""
 import sys, os, hashlib
 D = sys.argv[1]
 EXPECT = {  # file: (n, scope, unused value or None, sum of lengths)
@@ -11,7 +11,10 @@ EXPECT = {  # file: (n, scope, unused value or None, sum of lengths)
  "dts_20_4_scope200_perfect.txt": (20,200,None,3646),
  "dts_21_4_scope211.txt": (21,211,190,4022),
  "dts_22_4_scope220_perfect.txt": (22,220,None,4403),
+ "dts23_4.txt": (23,231,224,4815),
  "dts_24_4_scope240_perfect.txt": (24,240,None,5239),
+ "dts25_4.txt": (25,251,234,5677),
+ "dts26_4.txt": (26,260,None,6143),
  "dts_16_4_scope160_perfect_sumlen2333.txt": (16,160,None,2333),
  "dts_18_4_scope180_perfect_sumlen2948.txt": (18,180,None,2948),
  "dts_18_4_scope180_perfect_sumlen2950.txt": (18,180,None,2950),

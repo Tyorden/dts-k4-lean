@@ -3,30 +3,28 @@
 version: "v0.4"
 
 project:
-  name: "Optimal (n,4) difference triangle sets for n = 16 to 22 and n = 24, and four perfect sets with small sum of lengths"
+  name: "Optimal (n,4) difference triangle sets for n = 16 to 26, and four perfect sets with small sum of lengths"
   description: >-
-    Lean 4 proofs about twelve explicit (n,4) difference triangle sets. An (n,4) difference
+    Lean 4 proofs about fifteen explicit (n,4) difference triangle sets. An (n,4) difference
     triangle set is a list of n rulers, each with five integer marks 0 = x_0 < x_1 < ... < x_4,
     such that the 10n differences x_j - x_i (i < j, same ruler), taken over all rulers, are
     pairwise distinct; its scope is its largest mark. The project proves that every (n,4)
     difference triangle set has scope at least 10n, and at least 10n + 1 when n is odd (a
-    parity argument). For n = 16, 17, 18, 19, 20, 21, 22 and 24 it proves that an explicit set
-    is an (n,4) difference triangle set of scope 160, 171, 180, 191, 200, 211, 220 and 240, so
-    that the least scope is 10n for even n and 10n + 1 for odd n at these values; the sets for
-    even n are perfect (their differences are exactly 1, ..., 10n), and for n = 17, 19 and 21
-    the differences are exactly 1, ..., scope without 166, 176 and 190. It also proves four
-    further perfect sets, for n = 16, 18, 18 and 20, with sums of lengths (the sum of the
-    largest marks of the rulers) 2333, 2948, 2950 and 3637, and states the sum of lengths of
-    every set. Every computed property of each set (rulers, differences, scope, sum of
-    lengths) is checked inside Lean's kernel (decide +kernel), with no native_decide;
-    optimality follows from the two general bounds. The proofs use only the axioms propext,
-    Quot.sound and Classical.choice. (Background, not formalized: the least scope was
+    parity argument). For each n from 16 to 26 an explicit set attains the bound.
+    For even n the sets are perfect (their differences are exactly 1, ..., 10n). For
+    n = 17, 19, 21, 23 and 25 the differences are exactly 1, ..., scope without 166, 176,
+    190, 224 and 234, respectively. Four further perfect sets for n = 16, 18, 18 and 20
+    have sums of lengths 2333, 2948, 2950 and 3637. For each set the kernel checks
+    the rulers, differences, scope and sum of lengths (the sum of the largest marks
+    of the rulers) by decide +kernel. No proof uses native_decide. Optimality follows
+    from the two general bounds. The proofs use only the axioms propext, Quot.sound
+    and Classical.choice. (Background, not formalized: the least scope was
     previously known for n up to 15, from the Handbook of Combinatorial Designs; Shehadeh,
-    Kschischang, Sukmadji and Kingsford; and Shehadeh, Kingsford and Kschischang.) The twelve
-    sets were found by a randomized computer search and published in the author's Zenodo
-    record (doi:10.5281/zenodo.24764695, versions 1 to 5), which this project formalizes; the
-    search and the literature account are not part of the formalization. The case n = 23 and the cases
-    n >= 25 are not treated.
+    Kschischang, Sukmadji and Kingsford; and Shehadeh, Kingsford and Kschischang.) Twelve
+    sets are from Tyler Satchel Orden's Zenodo record (doi:10.5281/zenodo.24764695).
+    The sets for n = 23, 25 and 26 are from Craig Vander Galien's Zenodo record
+    (doi:10.5281/zenodo.25161089). The search and the literature account are outside
+    the formalization.
   authors:
     - "Tyler Satchel Orden"
   responsible_maintainers:
@@ -50,10 +48,21 @@ sources:
     relationship: "formalizes"
     note: >-
       Data record by the author of this formalization (Zenodo; not peer reviewed). It gives
-      the twelve sets, one ruler per line, with a Python checker, the search code and the run
-      logs. The sets in DTS/Data.lean and Challenge.lean are written from these files by
-      tools/gen_lean.py; the SHA-256 of each file is in README.md. The record checks the sets
+      the original twelve sets, one ruler per line, with a Python checker, the search code
+      and the run logs. The script tools/gen_lean.py copies these sets into DTS/Data.lean
+      and Challenge.lean. README.md lists the SHA-256 of each file. The record checks the sets
       by computer; this project proves the claims in Lean.
+    author_endorsement: "participated"
+  - title: "New lower bounds and exact values for subspace codes, permutation codes and difference triangle sets, and upper bounds for non-binary codes"
+    authors:
+      - "Craig Vander Galien"
+    id: "https://doi.org/10.5281/zenodo.25161089"
+    type: "other"
+    location: "additional/dts23_4.txt, v1_1/dts25_4.txt and v1_2/dts26_4.txt in codes-and-proofs-v1.zip, codes-and-proofs-v1_1.zip and codes-and-proofs-v1_2.zip, respectively"
+    relationship: "formalizes"
+    note: >-
+      The three sets attain scopes 231, 251 and 260. Lean also checks their sums of
+      lengths, 4815, 5677 and 6143.
     author_endorsement: "participated"
   - title: "A structured search for (n,4) difference triangle sets, and optimal sets for 16 <= n <= 22 and n = 24"
     authors:
@@ -104,12 +113,12 @@ sources:
 status:
   scope: >-
     Formalized and proved: the scope lower bounds 10n and 10n + 1 (odd n) for every (n,4)
-    difference triangle set; for each of the twelve sets, that it is an (n,4) difference
+    difference triangle set; for each of the fifteen sets, that it is an (n,4) difference
     triangle set, its scope, its set of differences (perfect, or 1, ..., scope without one
     stated value), its sum of lengths, and that no (n,4) difference triangle set has smaller
     scope. Not done: no statement about earlier literature; nothing about the search; no
     sum-of-lengths lower bound; nothing about the memory limit of higher-order staircase
-    codes; nothing about n = 23 or n >= 25.
+    codes. No least scope is claimed outside 16 <= n <= 26.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -126,13 +135,13 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "DTS.S16_main, DTS.S17_main, DTS.S18_main, DTS.S19_main, DTS.S20_main, DTS.S21_main, DTS.S22_main, DTS.S24_main, DTS.S16_2333_main, DTS.S18_2948_main, DTS.S18_2950_main, DTS.S20_3637_main"
+    - declaration: "DTS.S16_main, DTS.S17_main, DTS.S18_main, DTS.S19_main, DTS.S20_main, DTS.S21_main, DTS.S22_main, DTS.S23_main, DTS.S24_main, DTS.S25_main, DTS.S26_main, DTS.S16_2333_main, DTS.S18_2948_main, DTS.S18_2950_main, DTS.S20_3637_main"
       file: "DTS/Sets.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "DTS.S16_optimal, DTS.S17_optimal, DTS.S18_optimal, DTS.S19_optimal, DTS.S20_optimal, DTS.S21_optimal, DTS.S22_optimal, DTS.S24_optimal, DTS.S16_2333_optimal, DTS.S18_2948_optimal, DTS.S18_2950_optimal, DTS.S20_3637_optimal"
+    - declaration: "DTS.S16_optimal, DTS.S17_optimal, DTS.S18_optimal, DTS.S19_optimal, DTS.S20_optimal, DTS.S21_optimal, DTS.S22_optimal, DTS.S23_optimal, DTS.S24_optimal, DTS.S25_optimal, DTS.S26_optimal, DTS.S16_2333_optimal, DTS.S18_2948_optimal, DTS.S18_2950_optimal, DTS.S20_3637_optimal"
       file: "DTS/Sets.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -160,6 +169,12 @@ automation:
         Prompt logs are not included. The task given to the model was to prove the claims of
         the Zenodo record about the twelve sets in Lean, with kernel computation, no sorry and
         no native_decide, and the scope lower bounds in general.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        OpenAI Codex generated the Lean proofs for n = 23, 25 and 26 using the same
+        definitions, lower bounds and theorem templates. Craig Vander Galien is
+        responsible for this contribution.
   spend_usd: "subscription-based, not tracked"
   notes: >-
     Claude (Anthropic), a large language model, assisted this work under my direction: it
@@ -183,14 +198,16 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
+    - "Google Gemini, independent review of the proofs for n = 23, 25 and 26, 13 December 2026"
     - "Claude Opus 5.5 (Anthropic), independent statement audit by a separate session that did not write the formalization, 2 December 2026; verdict faithful after prose fixes, all applied; see INDEPENDENT_STATEMENT_AUDIT_2026-12-02_OPUS.md"
     - "Claude Opus 5.5 (Anthropic), statement audit written by the same agent session that wrote the formalization (2 December 2026); see STATEMENT_AUDIT.md"
   notes: >-
-    Reviewed by one AI session separate from the one that wrote the Lean files; not reviewed
-    by a human other than the author. The independent audit found no change needed in any
-    Lean statement or definition; its prose fixes are applied. The sets in the Lean files were compared
-    with the Zenodo files by the generator script and by a separate Python check. The record
-    and the preprint are not peer reviewed.
+    The audits of 2 December cover the original twelve sets. No human other than the
+    author reviewed those proofs. The independent audit found no change needed in any
+    Lean statement or definition, and its prose fixes are applied. The Gemini review
+    covered the three further sets before integration. The generator and a separate
+    Python check compared all fifteen sets with the Zenodo files. The records and
+    the preprint are not peer reviewed.
 
 alignment:
   namespace: "DTS"
@@ -205,6 +222,10 @@ alignment:
       status: "proved"
     - source: "The eight optimal sets for n = 16 to 22 and n = 24 (preprint, Theorem 5.1; Zenodo files dts_<n>_4_scope<N>*.txt without sumlen)"
       lean: "DTS.S16_main, DTS.S17_main, DTS.S18_main, DTS.S19_main, DTS.S20_main, DTS.S21_main, DTS.S22_main, DTS.S24_main, and the matching _optimal theorems"
+      module: "DTS.Sets"
+      status: "proved"
+    - source: "The three optimal sets for n = 23, 25 and 26 (Craig Vander Galien, Zenodo files dts23_4.txt, dts25_4.txt and dts26_4.txt)"
+      lean: "DTS.S23_main, DTS.S25_main, DTS.S26_main, and the matching _optimal theorems"
       module: "DTS.Sets"
       status: "proved"
     - source: "The four perfect sets with sums of lengths 2333, 2948, 2950, 3637 (preprint, Theorem 7.3, the sums only; Zenodo files *_sumlen<S>.txt)"
