@@ -62,7 +62,8 @@ sources:
     relationship: "formalizes"
     note: >-
       The three sets attain scopes 231, 251 and 260. Lean also checks their sums of
-      lengths, 4815, 5677 and 6143.
+      lengths, 4815, 5677 and 6143. The record holds the sets, not Lean; its author
+      contributed the Lean proofs for these three sets to this repository (pull request 1).
     author_endorsement: "participated"
   - title: "A structured search for (n,4) difference triangle sets, and optimal sets for 16 <= n <= 22 and n = 24"
     authors:
@@ -198,16 +199,19 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Google Gemini, independent review of the proofs for n = 23, 25 and 26, 13 December 2026"
+    - "Google Gemini, review of the proofs for n = 23, 25 and 26, as reported by Craig Vander Galien (13 December 2026)"
     - "Claude Opus 5.5 (Anthropic), independent statement audit by a separate session that did not write the formalization, 2 December 2026; verdict faithful after prose fixes, all applied; see INDEPENDENT_STATEMENT_AUDIT_2026-12-02_OPUS.md"
     - "Claude Opus 5.5 (Anthropic), statement audit written by the same agent session that wrote the formalization (2 December 2026); see STATEMENT_AUDIT.md"
   notes: >-
     The audits of 2 December cover the original twelve sets. No human other than the
     author reviewed those proofs. The independent audit found no change needed in any
     Lean statement or definition, and its prose fixes are applied. The Gemini review
-    covered the three further sets before integration. The generator and a separate
-    Python check compared all fifteen sets with the Zenodo files. The records and
-    the preprint are not peer reviewed.
+    covered the three further sets before integration, as its contributor reports.
+    According to him, the generator and a separate Python check compared all fifteen
+    sets with the Zenodo files. On 18 December 2026 a script written separately from
+    the definition checked the three further sets (all differences distinct; scopes
+    231, 251, 260; sums of lengths 4815, 5677, 6143), and the set for n = 26 was
+    compared with its Zenodo file. The records and the preprint are not peer reviewed.
 
 alignment:
   namespace: "DTS"

@@ -2,11 +2,11 @@
 
 **Author:** Tyler Satchel Orden, independent researcher, ORCID 0009-0004-9205-7422.
 
-Craig Vander Galien contributed the sets and proofs for n = 23, 25 and 26. Problem 8.1 in Section 8 of [Orden's preprint](https://doi.org/10.5281/zenodo.24764695) asks whether m(23,4) = 231.
+Craig Vander Galien contributed the sets and the Lean proofs for n = 23, 25 and 26 (see Use of AI). Problem 8.1 in Section 8 of [Orden's preprint](https://doi.org/10.5281/zenodo.24764695) asks whether m(23,4) = 231.
 
-**Registry:** The original twelve sets are in Palomar entry PALOMAR-2026-12-07-000027, registered 7 December 2026 for commit f32e637 of this repository: https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000027&version=1 . Palomar checks by machine and by an automated review; no person read the proofs for Palomar.
+**Registry:** The original twelve sets are in Palomar entry PALOMAR-2026-12-07-000027, registered 7 December 2026 for commit f32e637 of this repository: https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000027&version=1 . Palomar checks by machine and by an automated review; no person read the proofs for Palomar. The sets for n = 23, 25 and 26 are not in that entry.
 
-Lean 4 proves the least scope of an (n,4) difference triangle set for every n from 16 to 26. It is 10n for even n and 10n + 1 for odd n. Four further perfect sets have small sums of lengths (n = 16 with 2333, n = 18 with 2948, n = 18 with 2950, n = 20 with 3637).
+For every n from 16 to 26 there is an explicit (n,4) difference triangle set whose scope equals the proved lower bound, so the least scope is 10n for even n and 10n + 1 for odd n. Lean 4 checks both the sets and the bound. Four further perfect sets have small sums of lengths (n = 16 with 2333, n = 18 with 2948, n = 18 with 2950, n = 20 with 3637).
 
 Every computed property of each set (rulers, differences, scope, sum of lengths) is checked inside Lean's kernel (`decide +kernel`); optimality follows from the two general bounds. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has `sorry` placeholders, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -93,11 +93,11 @@ Put the fifteen text files listed under [Data files](#data-files) in one folder.
 
 ## Checks on Linux for all fifteen sets
 
-On 14 December 2026, `lake build`, the statement comparison and `leanchecker` passed. Comparator accepted all 32 theorems in both modes. With `--paranoid`, Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron all accepted the proofs.
+Craig Vander Galien reports that on 14 December 2026 `lake build`, the statement comparison and `leanchecker` passed on Linux, that Comparator accepted all 32 theorems in both modes, and that with `--paranoid` Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron all accepted the proofs. On 18 December 2026 commit 6ef7755 was built again on macOS with Lean 4.35.0: `lake build` passed and the axiom output below was reproduced. The Comparator and kernel runs were not repeated there.
 
 ## Axioms
 
-Output of `lake env lean Axioms.lean` for the 32 theorems named in comparator.json (14 December 2026).
+Output of `lake env lean Axioms.lean` for the 32 theorems named in comparator.json (reported 14 December 2026; reproduced 18 December 2026).
 
 ```
 'DTS.scope_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -138,7 +138,7 @@ No `Lean.ofReduceBool` (which `native_decide` would add) and no `sorryAx`.
 
 ## Data files
 
-The twelve files starting with `dts_` are from [Tyler Satchel Orden's Zenodo record](https://doi.org/10.5281/zenodo.24764695) (version 7, 2 December 2026). The other three are in [Craig Vander Galien's Zenodo record](https://doi.org/10.5281/zenodo.25161089).
+The twelve files starting with `dts_` are from [Tyler Satchel Orden's Zenodo record](https://doi.org/10.5281/zenodo.24764695) (version 7, 2 December 2026). The other three are in [Craig Vander Galien's Zenodo record](https://doi.org/10.5281/zenodo.25161089) (this DOI resolves to the latest version of that record; version 1.7 is 10.5281/zenodo.25180047).
 
 - `codes-and-proofs-v1.zip` contains `additional/dts23_4.txt`.
 - `codes-and-proofs-v1_1.zip` contains `v1_1/dts25_4.txt`.
@@ -181,7 +181,7 @@ A machine-readable citation for the repository and Orden's paper is in `CITATION
 
 Claude (Anthropic), a large language model, assisted this work under my direction: it wrote and ran the search code that found the sets and the checking code, checked the results and the literature, and assisted with the writing throughout; the text is my own and I take full responsibility for it.
 
-The Lean proofs for n = 23, 25 and 26 were generated with OpenAI Codex and reviewed with Google Gemini. Craig Vander Galien is responsible for this contribution.
+Craig Vander Galien reports that the Lean proofs for n = 23, 25 and 26 were generated with OpenAI Codex and reviewed with Google Gemini. He is responsible for that contribution.
 
 ## License
 
